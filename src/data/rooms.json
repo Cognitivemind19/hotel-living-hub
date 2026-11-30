@@ -7,10 +7,11 @@
     "priceDouble": 2700,
     "guests": null,
     "bed": "Two beds",
-    "image": "/images/rooms/deluxe.webp",
+    "image": "/images/rooms/deluxe/deluxe-room-1.webp",
     "photos": [
-      { "src": "/images/rooms/deluxe-2.webp", "alt": "Deluxe Room seating and writing table" },
-      { "src": "/images/rooms/deluxe-3.webp", "alt": "Deluxe Room with TV and mirror" },
+      { "src": "/images/rooms/deluxe/deluxe-room-2.webp", "alt": "Deluxe Room bed and writing desk" },
+      { "src": "/images/rooms/deluxe/deluxe-room-3.webp", "alt": "Deluxe Room with TV and work desk" },
+      { "src": "/images/rooms/deluxe/deluxe-room-4.webp", "alt": "Deluxe Room bed with bedside table" },
       { "src": "/images/rooms/deluxe-bath.webp", "alt": "Deluxe Room attached bathroom" }
     ],
     "amenities": ["AC", "TV", "Sitting area", "Attached bathroom"]
@@ -23,10 +24,11 @@
     "priceDouble": 2999,
     "guests": null,
     "bed": "Double bed",
-    "image": "/images/rooms/executive.webp",
+    "image": "/images/rooms/executive/executive-room-1.webp",
     "photos": [
-      { "src": "/images/rooms/executive-2.webp", "alt": "Executive Room with two beds and table" },
-      { "src": "/images/rooms/executive-3.webp", "alt": "Executive Room with TV and dresser" },
+      { "src": "/images/rooms/executive/executive-room-2.webp", "alt": "Executive Room with writing table and seating" },
+      { "src": "/images/rooms/executive/executive-room-3.webp", "alt": "Executive Room with TV and dresser" },
+      { "src": "/images/rooms/executive/executive-room-4.webp", "alt": "Executive Room beds and sitting area" },
       { "src": "/images/rooms/executive-bath.webp", "alt": "Executive Room attached bathroom" }
     ],
     "amenities": ["AC", "TV", "Electric kettle", "Writing table", "Attached bathroom"]
@@ -39,11 +41,11 @@
     "priceDouble": 4999,
     "guests": null,
     "bed": "Two beds",
-    "image": "/images/rooms/suite.webp",
+    "image": "/images/rooms/suite/suite-room-1.webp",
     "photos": [
-      { "src": "/images/rooms/suite-2.webp", "alt": "Suite bedroom with two beds" },
-      { "src": "/images/rooms/suite-3.webp", "alt": "Suite sitting room" },
-      { "src": "/images/rooms/suite-bath.webp", "alt": "Suite attached bathroom" }
+      { "src": "/images/rooms/suite/suite-room-2.webp", "alt": "Suite sitting room" },
+      { "src": "/images/rooms/suite/suite-room-3.webp", "alt": "Suite bedroom seen from the sitting room" },
+      { "src": "/images/rooms/suite/suite-bath.webp", "alt": "Suite attached bathroom" }
     ],
     "amenities": ["AC", "TV", "Separate sitting room", "Attached bathroom"]
   }
