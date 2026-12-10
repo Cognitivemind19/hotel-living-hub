@@ -33,7 +33,13 @@
     },
     {
       "href": "/restaurant/",
-      "label": "Restaurant"
+      "label": "Restaurant",
+      "children": [
+        {
+          "href": "/menu/",
+          "label": "Our Menu"
+        }
+      ]
     },
     {
       "href": "/order/",

@@ -4,35 +4,85 @@ import PageHero from '../components/PageHero.astro';
 import BookingCta from '../components/BookingCta.astro';
 import site from '../data/site.json';
 import venues from '../data/venues.json';
+
+// Each facility gets a two-colour gradient badge; `icon` is the inner SVG markup (24×24, white strokes).
+const facilities = [
+  { title: 'AC rooms', text: 'Deluxe, Executive and Suite rooms, all air-conditioned.', from: '#ff8a5b', to: '#e8505b',
+    icon: '<path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18M3 21v-3M21 21v-3"/><path d="M6 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M12 10V7a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/>' },
+  { title: 'Restaurant', text: `${venues[0].name}, our in-house multi-cuisine restaurant.`, from: '#ffb347', to: '#f26b1d',
+    icon: '<path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 21V3c-2 1.5-3 4-3 7h3"/>' },
+  { title: 'Lounge bar', text: `${venues[1].name}, for a relaxed evening.`, from: '#b06ab3', to: '#6a3093',
+    icon: '<path d="M5 4h14l-7 8z"/><path d="M12 12v8M8 20h8"/><path d="M15 7h.01"/>' },
+  { title: 'Banquet hall', text: `${venues[2].name}, for weddings, parties and meetings.`, from: '#f7797d', to: '#c2185b',
+    icon: '<path d="M8 21h8M12 15v6"/><path d="M6 3h12l-1 7a5 5 0 0 1-10 0z"/><path d="M4 5h2M18 5h2"/>' },
+  { title: 'Free Wi-Fi', text: 'Stay connected across the hotel.', from: '#4facfe', to: '#1e6fd9',
+    icon: '<path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19h.01"/>' },
+  { title: '24-hour reception', text: 'Our front desk is open round the clock.', from: '#43cea2', to: '#185a9d',
+    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' },
+  { title: 'Room service', text: 'Food served to your room from our kitchen.', from: '#f6d365', to: '#e8913a',
+    icon: '<path d="M3 17h18M5 17a7 7 0 0 1 14 0"/><path d="M12 10V8M10 8h4M4 20h16"/>' },
+  { title: 'Parking', text: 'Space to park on site for guests.', from: '#56ab2f', to: '#1e7a3c',
+    icon: '<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/>' },
+  { title: 'Power backup', text: 'Uninterrupted power, day and night.', from: '#fceabb', to: '#f2a516',
+    icon: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>' },
+  { title: 'CCTV security', text: 'Monitored public areas for your safety.', from: '#8e9eab', to: '#3c4f65',
+    icon: '<path d="M3 7l13 4-2 5-12-4z"/><path d="M16 11l4 1.5M15 15l1 3h4M2 12v6"/>' },
+  { title: 'Housekeeping', text: 'Daily room cleaning and linen change.', from: '#7f7fd5', to: '#5b5fc7',
+    icon: '<path d="M12 3v9"/><path d="M7 12h10l1 9H6z"/><path d="M10 16v5M14 16v5"/>' },
+  { title: 'Breakfast included', text: 'Buffet breakfast with every room stay.', from: '#ff9a9e', to: '#e1497a',
+    icon: '<path d="M4 10h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/>' },
+];
+
+const photos = [
+  { src: '/images/gallery/exterior.webp', alt: 'Hotel Living Hub lit up at night', caption: 'Welcome to Living Hub' },
+  { src: '/images/rooms/executive/executive-room-1.webp', alt: 'Executive room with two beds', caption: 'Executive room' },
+  { src: '/images/dining/taste-point-2.webp', alt: 'Taste Point restaurant dining hall', caption: venues[0].name },
+  { src: '/images/dining/madira-2.webp', alt: 'Madira lounge bar counter', caption: venues[1].name },
+  { src: '/images/banquet/sabha-6.webp', alt: 'Sabha banquet hall set for an event', caption: venues[2].name },
+  { src: '/images/gallery/lounge.webp', alt: 'Hotel lounge with sofas', caption: 'Lounge' },
+  { src: '/images/rooms/deluxe/deluxe-room-1.webp', alt: 'Deluxe room with a double bed', caption: 'Deluxe room' },
+];
 ---
 <BaseLayout title="About Us" description={`About ${site.name}: comfortable AC rooms, a restaurant, a lounge bar and a banquet hall under one roof.`}>
-  <PageHero title="About Us" lead={site.tagline} image="/images/gallery/reception.webp" />
+  <PageHero title="About Us" lead={site.tagline} image="/images/rooms/suite/suite-room-1.webp" />
 
-  <section class="section container narrow">
-    <h2>Welcome to {site.name} A 3-Star Property</h2>
-    <p>{site.name} brings comfortable accommodation, good food and space to celebrate together in one place. Whether you are here for work, a family visit or a special occasion, our team at the front desk is here to make your stay easy.</p>
-    <p class="gap">Choose from Deluxe, Executive and Suite rooms, then enjoy a meal at {venues[0].name}, an evening at {venues[1].name}, or host your event at {venues[2].name}.</p>
+  <section class="section container intro">
+    <div>
+      <h2>Welcome to {site.name}, a 3-star property</h2>
+      <p>{site.name} brings comfortable accommodation, good food and space to celebrate together in one place. Whether you are here for work, a family visit or a special occasion, our team at the front desk is here to make your stay easy.</p>
+      <p class="gap">Choose from Deluxe, Executive and Suite rooms, then enjoy a meal at {venues[0].name}, an evening at {venues[1].name}, or host your event at {venues[2].name}.</p>
+    </div>
+    <img src="/images/gallery/welcome.webp" alt="Our front desk team welcoming guests" loading="lazy" width="800" height="600" />
   </section>
 
   <section class="section band">
     <div class="container">
-      <h2>Why guests stay with us</h2>
-      <ul class="checks">
-        <li>Air-conditioned rooms in three categories</li>
-        <li>In-house restaurant and lounge bar</li>
-        <li>Banquet hall for meetings and celebrations</li>
-        <li>24-hour reception</li>
-        <li>Power backup and CCTV security</li>
-        <li>Parking and free Wi-Fi</li>
+      <h2>Facilities we provide</h2>
+      <ul class="facilities">
+        {facilities.map((f) => (
+          <li>
+            <span class="badge" style={`--from:${f.from};--to:${f.to}`} aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={f.icon} />
+            </span>
+            <div>
+              <h3>{f.title}</h3>
+              <p class="muted">{f.text}</p>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
 
   <section class="section container">
-    <div class="photo-row">
-      <img src="/images/gallery/welcome.webp" alt="Our front desk team welcoming guests" loading="lazy" width="800" height="600" />
-      <img src="/images/gallery/entrance.webp" alt="Hotel entrance" loading="lazy" width="800" height="600" />
-      <img src="/images/gallery/corridor.webp" alt="Guest room corridor" loading="lazy" width="800" height="600" />
+    <h2>A look around</h2>
+    <div class="mosaic">
+      {photos.map((p) => (
+        <figure>
+          <img src={p.src} alt={p.alt} loading="lazy" width="800" height="600" />
+          <figcaption>{p.caption}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
@@ -41,4 +91,32 @@ import venues from '../data/venues.json';
 
 <style>
   .gap { margin-top: 12px; }
+  .intro { display: grid; gap: 32px; grid-template-columns: 1.2fr 1fr; align-items: center; }
+  .intro img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); box-shadow: 0 10px 30px rgb(0 0 0 / 0.12); }
+
+  .facilities { list-style: none; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .facilities li { display: flex; gap: 14px; align-items: flex-start; background: #fff; border: 1px solid #eadfd2; border-radius: 14px; padding: 16px; transition: transform 0.2s, box-shadow 0.2s; }
+  .facilities li:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgb(0 0 0 / 0.08); }
+  .facilities h3 { font-size: 1.02rem; margin: 2px 0 2px; }
+  .facilities p { font-size: 0.9rem; line-height: 1.45; }
+  .badge { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--from), var(--to)); box-shadow: 0 6px 14px color-mix(in srgb, var(--to) 35%, transparent); }
+  .badge svg { width: 28px; height: 28px; }
+
+  .mosaic { display: grid; gap: 12px; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; }
+  .mosaic figure { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+  .mosaic figure:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .mosaic figure:nth-child(n+6) { grid-column: span 2; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .mosaic figure:hover img { transform: scale(1.05); }
+  .mosaic figcaption { position: absolute; inset: auto 0 0 0; padding: 24px 12px 10px; color: #fff; font-weight: 700; background: linear-gradient(transparent, rgb(0 0 0 / 0.65)); }
+
+  @media (max-width: 800px) {
+    .intro { grid-template-columns: 1fr; }
+    .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .facilities li, .mosaic img { transition: none; }
+    .facilities li:hover, .mosaic figure:hover img { transform: none; }
+  }
 </style>

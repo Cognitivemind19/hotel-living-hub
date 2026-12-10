@@ -5,6 +5,8 @@ import { discount } from '../lib/offer';
 import WaLogo from './WaLogo.astro';
 
 const path = Astro.url.pathname;
+type NavLink = { href: string; label: string; children?: NavLink[] };
+const nav = site.nav as NavLink[];
 ---
 <div class="topbar">
   <div class="container strip">
@@ -24,7 +26,14 @@ const path = Astro.url.pathname;
     </a>
 
     <nav class="nav-desktop" aria-label="Main">
-      {site.nav.map((l) => (
+      {nav.map((l) => l.children ? (
+        <div class="has-sub">
+          <a href={l.href} aria-current={path === l.href || l.children.some((c) => c.href === path) ? 'page' : undefined}>{l.label}<svg class="caret" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true"><path d="M2 4l4 4 4-4" /></svg></a>
+          <div class="sub">
+            {l.children.map((c) => <a href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a>)}
+          </div>
+        </div>
+      ) : (
         <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
       ))}
     </nav>
@@ -38,8 +47,11 @@ const path = Astro.url.pathname;
           <svg class="i-close" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
         </summary>
         <nav class="nav-mobile" aria-label="Main">
-          {site.nav.map((l) => (
-            <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+          {nav.map((l) => (
+            <>
+              <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>{l.label}</a>
+              {l.children?.map((c) => <a class="child" href={c.href} aria-current={path === c.href ? 'page' : undefined}>{c.label}</a>)}
+            </>
           ))}
           <a href={telHref}>Call {site.phone}</a>
         </nav>
@@ -75,6 +87,21 @@ const path = Astro.url.pathname;
     height: 2px; background: var(--forest);
   }
 
+  /* Dropdown under a nav item (e.g. Restaurant → Our Menu); opens on hover or keyboard focus. */
+  .has-sub { position: relative; }
+  .has-sub > a { display: inline-flex; align-items: center; gap: 4px; }
+  .caret { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; transition: transform 0.15s; }
+  .sub {
+    position: absolute; top: 100%; left: 0; min-width: 170px; padding: 6px;
+    display: grid; background: #fff; border: 1px solid #eadfd2; border-radius: 10px;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.1);
+    opacity: 0; visibility: hidden; transform: translateY(4px);
+    transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+  }
+  .sub a { padding: 8px 12px; white-space: nowrap; }
+  .has-sub:hover .sub, .has-sub:focus-within .sub { opacity: 1; visibility: visible; transform: none; }
+  .has-sub:hover .caret, .has-sub:focus-within .caret { transform: rotate(180deg); }
+
   nav a { text-decoration: none; color: var(--text); font-size: 0.95rem; border-radius: 6px; transition: background-color 0.15s, color 0.15s; }
   nav a:hover { background: #e7f0ea; }
   nav a:hover, nav a[aria-current='page'] { color: var(--forest); }
@@ -105,6 +132,8 @@ const path = Astro.url.pathname;
     overflow-y: auto;
   }
   .nav-mobile a { padding: 12px 10px; font-size: 1.05rem; border-bottom: 1px solid #f1e9df; }
+  .nav-mobile .child { padding-left: 28px; font-size: 0.98rem; color: var(--muted); }
+  .nav-mobile .child::before { content: '↳ '; color: var(--brand); }
   .nav-mobile a:last-child { border-bottom: 0; color: var(--forest); font-weight: 600; }
 
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
